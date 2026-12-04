@@ -5,19 +5,19 @@
 [![Demo](https://img.shields.io/badge/Demo-Live-brightgreen)](https://villaralan11.github.io/cafe-origen/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-## 📸 Vista Previa
+## 📸 Vista Previa (Capturas reales del navegador)
 
-### Página Principal
-![Café Origen - Hero Section](preview-main.svg)
+### Página Completa
+![Café Origen - Página completa](screenshot-full.jpg)
+
+### Hero Section
+![Café Origen - Hero](screenshot-menu.jpg)
 
 ### Menú Destacado
-![Café Origen - Menú](preview-menu.svg)
-
-### Galería
-![Café Origen - Galería](preview-gallery.svg)
+![Café Origen - Menú](screenshot-gallery.jpg)
 
 ### Testimonios
-![Café Origen - Testimonios](preview-testimonios.svg)
+![Café Origen - Testimonios](screenshot-testimonios.jpg)
 
 ## 🚀 Características
 
@@ -39,11 +39,11 @@
 
 ```
 cafe-origen/
-├── index.html          # Landing page completa (HTML + CSS + JS)
-├── preview-main.svg    # Vista previa - Hero
-├── preview-menu.svg    # Vista previa - Menú
-├── preview-gallery.svg # Vista previa - Galería
-├── preview-testimonios.svg # Vista previa - Testimonios
+├── index.html                    # Landing page completa (HTML + CSS + JS)
+├── screenshot-full.jpg           # Captura real - Página completa
+├── screenshot-menu.jpg           # Captura real - Hero/Menu
+├── screenshot-gallery.jpg        # Captura real - Galería
+├── screenshot-testimonios.jpg    # Captura real - Testimonios
 └── README.md
 ```
 
