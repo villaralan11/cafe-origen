@@ -8,16 +8,16 @@
 ## 📸 Vista Previa
 
 ### Página Principal
-![Café Origen - Hero Section](preview-main.png)
+![Café Origen - Hero Section](preview-main.svg)
 
 ### Menú Destacado
-![Café Origen - Menú](preview-menu.png)
+![Café Origen - Menú](preview-menu.svg)
 
 ### Galería
-![Café Origen - Galería](preview-gallery.png)
+![Café Origen - Galería](preview-gallery.svg)
 
 ### Testimonios
-![Café Origen - Testimonios](preview-testimonios.png)
+![Café Origen - Testimonios](preview-testimonios.svg)
 
 ## 🚀 Características
 
@@ -40,10 +40,10 @@
 ```
 cafe-origen/
 ├── index.html          # Landing page completa (HTML + CSS + JS)
-├── preview-main.png    # Vista previa - Hero
-├── preview-menu.png    # Vista previa - Menú
-├── preview-gallery.png # Vista previa - Galería
-├── preview-testimonios.png # Vista previa - Testimonios
+├── preview-main.svg    # Vista previa - Hero
+├── preview-menu.svg    # Vista previa - Menú
+├── preview-gallery.svg # Vista previa - Galería
+├── preview-testimonios.svg # Vista previa - Testimonios
 └── README.md
 ```
 
