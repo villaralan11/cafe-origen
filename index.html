@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Café Origen — Cafetería artesanal de especialidad en Madrid</title>
+  <meta name="description" content="Café Origen: cafetería artesanal en Malasaña, Madrid. Café de especialidad tostado en origen, pastelería casera y un lugar para quedarte. Reserva tu mesa.">
+  <meta property="og:title" content="Café Origen — Cafetería artesanal">
+  <meta property="og:description" content="El arte del café, servido con alma. Café de especialidad tostado en origen en el corazón de Malasaña.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    /* ============ Variables y reset ============ */
+    :root{
+      --coffee:#6F4E37;
+      --coffee-dark:#523A28;
+      --coffee-deepest:#3A291B;
+      --cream:#F5E6D3;
+      --olive:#8A9A5B;
+      --olive-dark:#6F7D45;
+      --olive-light:#B6C48F;
+      --off-white:#FAF7F2;
+      --ink:#2F261C;
+      --muted:#6E6257;
+      --gold:#C89B5A;
+      --radius:18px;
+      --shadow-sm:0 6px 18px rgba(58,41,27,.08);
+      --shadow-lg:0 24px 48px rgba(58,41,27,.16);
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:92px}
+    body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.7;color:var(--ink);background:var(--off-white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    img{max-width:100%;height:auto;display:block}
+    a{color:inherit;text-decoration:none}
+    ul{list-style:none}
+    button{font:inherit;background:none;border:0;cursor:pointer;color:inherit}
+    h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;line-height:1.18}
+    ::selection{background:var(--olive);color:#fff}
+    .skip-link{position:absolute;left:-9999px;top:0;background:var(--coffee-deepest);color:#fff;padding:10px 18px;border-radius:0 0 12px 0;z-index:2000}
+    .skip-link:focus{left:0}
+    .container{width:min(1120px,92%);margin-inline:auto}
+    .section{padding:clamp(64px,9vw,110px) 0}
+    .section--cream{background:var(--cream)}
+    .section--off{background:var(--off-white)}
+
+    /* ============ Encabezados de sección ============ */
+    .section-head{max-width:660px;margin:0 auto clamp(40px,6vw,64px);text-align:center}
+    .kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--olive-dark);margin-bottom:14px}
+    .section-head h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:700;color:var(--coffee-dark)}
+    .section-head p{margin-top:14px;color:var(--muted);font-size:1.02rem}
+
+    /* ============ Botones ============ */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 30px;border-radius:999px;font-weight:600;font-size:.95rem;letter-spacing:.03em;transition:transform .25s ease,box-shadow .25s ease,background .25s ease,color .25s ease}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--olive);color:#fff;box-shadow:0 12px 28px rgba(138,154,91,.38)}
+    .btn-primary:hover{background:var(--olive-dark);box-shadow:0 16px 32px rgba(111,125,69,.45)}
+    .btn-ghost{border:1.5px solid rgba(250,247,242,.55);color:var(--off-white)}
+    .btn-ghost:hover{background:rgba(250,247,242,.12)}
+    .btn--sm{padding:10px 22px;font-size:.86rem}
+
+    /* ============ Header / navegación ============ */
+    .site-header{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 0;transition:background .3s ease,box-shadow .3s ease,padding .3s ease}
+    .site-header.scrolled{background:rgba(52,36,24,.92);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.28);padding:10px 0}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;color:#fff;display:inline-flex;align-items:center;gap:10px}
+    .logo svg{width:26px;height:26px;color:var(--olive-light)}
+    .logo span{color:var(--olive-light);font-style:italic}
+    .nav-links{display:flex;align-items:center;gap:26px}
+    .nav-links a{color:rgba(255,255,255,.85);font-size:.92rem;font-weight:500;letter-spacing:.02em;position:relative;padding:6px 0;transition:color .25s}
+    .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--olive-light);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+    .nav-links a:hover{color:#fff}
+    .nav-links a:hover::after{transform:scaleX(1)}
+    .nav-cta{margin-left:6px}
+    .nav-toggle{display:none;width:44px;height:44px;place-items:center;border-radius:10px;color:#fff;z-index:1002;position:relative}
+    .nav-toggle span{display:block;width:24px;height:2px;background:currentColor;margin:5px auto;transition:opacity .3s ease}
+    .nav-toggle::after{content:"\00D7";font-size:1.9rem;font-weight:300;line-height:1;position:absolute;inset:0;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .25s ease}
+    body.nav-open .nav-toggle span{opacity:0}
+    body.nav-open .nav-toggle::after{opacity:1;visibility:visible}
+    body.nav-open{overflow:hidden}
+
+    /* ============ Hero ============ */
+    .hero{position:relative;min-height:100svh;display:flex;align-items:center;text-align:center;color:#fff;padding:150px 0 110px;background:linear-gradient(180deg,rgba(30,20,12,.52) 0%,rgba(30,20,12,.62) 55%,rgba(30,20,12,.82) 100%),url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1920&q=80') center/cover no-repeat}
+    .hero-content{max-width:780px;margin-inline:auto;position:relative;z-index:1}
+    .hero .kicker{color:var(--olive-light)}
+    .hero h1{font-size:clamp(2.7rem,6.5vw,4.6rem);font-weight:800;letter-spacing:-.01em;margin-bottom:20px}
+    .hero h1 em{font-style:italic;color:var(--olive-light)}
+    .hero-sub{font-size:clamp(1rem,1.4vw,1.15rem);color:rgba(250,247,242,.88);max-width:640px;margin:0 auto 38px}
+    .hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+    .hero-badges{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:46px;font-size:.85rem;color:rgba(250,247,242,.78)}
+    .hero-badges li{display:flex;align-items:center;gap:8px}
+    .hero-badges svg{width:15px;height:15px;color:var(--olive-light);flex-shrink:0}
+    .scroll-hint{position:absolute;bottom:26px;left:50%;color:rgba(255,255,255,.75);animation:float 2.2s ease-in-out infinite}
+    .scroll-hint svg{width:26px;height:26px}
+    @keyframes float{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,9px)}}
+    @keyframes heroUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+    .hero-content>*{animation:heroUp .8s ease both}
+    .hero-content>*:nth-child(2){animation-delay:.12s}
+    .hero-content>*:nth-child(3){animation-delay:.24s}
+    .hero-content>*:nth-child(4){animation-delay:.36s}
+    .hero-content>*:nth-child(5){animation-delay:.48s}
+
+    /* ============ Sobre nosotros ============ */
+    .about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(36px,6vw,72px);align-items:center}
+    .about-media{position:relative;padding-bottom:70px}
+    .about-media .photo-main{width:88%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;box-shadow:var(--shadow-lg)}
+    .about-media .photo-small{position:absolute;right:0;bottom:0;width:52%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;border:8px solid var(--off-white);box-shadow:var(--shadow-lg)}
+    .about-text .kicker{margin-bottom:10px}
+    .about-text h2{font-size:clamp(1.9rem,3.4vw,2.6rem);color:var(--coffee-dark);margin-bottom:18px}
+    .about-text p{margin-bottom:16px;color:var(--muted)}
+    .about-sign{font-family:'Playfair Display',serif;font-style:italic;color:var(--coffee);font-size:1.15rem;margin-top:22px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:clamp(48px,7vw,72px);padding-top:36px;border-top:1px solid rgba(111,78,55,.18);text-align:center}
+    .stat b{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,3vw,2.4rem);color:var(--coffee);display:block;font-weight:700;line-height:1.2}
+    .stat span{font-size:.86rem;color:var(--muted)}
+
+    /* ============ Menú destacado ============ */
+    .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:26px}
+    .menu-card{position:relative;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .35s ease,box-shadow .35s ease}
+    .menu-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:var(--shadow-lg)}
+    .menu-thumb{position:relative;aspect-ratio:4/3;overflow:hidden}
+    .menu-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+    .menu-card:hover .menu-thumb img{transform:scale(1.09)}
+    .chip{position:absolute;top:14px;left:14px;background:rgba(58,41,27,.85);color:var(--cream);font-size:.7rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;padding:6px 12px;border-radius:999px;backdrop-filter:blur(4px)}
+    .menu-body{padding:22px 24px 26px}
+    .menu-body h3{font-size:1.25rem;color:var(--coffee-dark);margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700}
+    .price{font-family:'Playfair Display',serif;font-size:1.18rem;color:var(--olive-dark);white-space:nowrap;font-weight:700}
+    .menu-body p{font-size:.92rem;color:var(--muted)}
+    .menu-more{text-align:center;margin-top:44px;color:var(--muted);font-size:.95rem}
+    .menu-more a{color:var(--olive-dark);font-weight:600;border-bottom:1.5px solid var(--olive);transition:color .2s}
+    .menu-more a:hover{color:var(--coffee)}
+
+    /* ============ Galería ============ */
+    .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .gallery-item{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4;box-shadow:var(--shadow-sm);transition:transform .35s ease,box-shadow .35s ease}
+    .gallery-item:hover{transform:scale(1.035);box-shadow:var(--shadow-lg);z-index:2}
+    .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+    .gallery-item:hover img{transform:scale(1.1)}
+    .gallery-item figcaption{position:absolute;inset:auto 0 0 0;padding:46px 16px 14px;color:#fff;font-size:.86rem;font-weight:500;background:linear-gradient(transparent,rgba(46,32,20,.78))}
+
+    /* ============ Testimonios ============ */
+    .testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+    .testi-card{background:#fff;border-radius:var(--radius);padding:30px 28px;box-shadow:var(--shadow-sm);transition:transform .3s ease,box-shadow .3s ease}
+    .testi-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+    .stars{color:var(--gold);letter-spacing:3px;margin-bottom:14px;font-size:.95rem}
+    .testi-text{font-size:.97rem;color:var(--ink);margin-bottom:24px}
+    .testi-author{display:flex;align-items:center;gap:14px}
+    .testi-author img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--olive)}
+    .testi-author b{display:block;color:var(--coffee-dark);font-size:.95rem;font-weight:600}
+    .testi-author span{font-size:.8rem;color:var(--muted)}
+
+    /* ============ Horarios y ubicación ============ */
+    .visit-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,56px);align-items:stretch}
+    .visit-card{background:#fff;border-radius:var(--radius);padding:clamp(26px,4vw,38px);box-shadow:var(--shadow-sm)}
+    .visit-card h3{font-size:1.35rem;color:var(--coffee-dark);margin-bottom:6px}
+    .visit-note{margin-top:14px;font-size:.88rem;color:var(--muted)}
+    .visit-note a{color:var(--olive-dark);font-weight:600}
+    .hours{display:grid;gap:0;margin:20px 0 26px}
+    .hours li{display:flex;justify-content:space-between;gap:14px;padding:11px 2px;border-bottom:1px dashed rgba(111,78,55,.28);font-size:.95rem}
+    .hours li:last-child{border-bottom:0}
+    .hours b{color:var(--coffee-dark);font-weight:600}
+    .hours span{color:var(--muted)}
+    .contact-lines li{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.95rem;margin-bottom:12px}
+    .contact-lines svg{width:18px;height:18px;color:var(--olive-dark);flex-shrink:0;margin-top:4px}
+    .map-wrap{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);min-height:380px;background:var(--cream)}
+    .map-wrap iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
+
+    /* ============ Footer ============ */
+    .site-footer{background:var(--coffee-deepest);color:rgba(250,247,242,.8);padding-top:64px}
+    .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1.1fr;gap:40px;padding-bottom:48px}
+    .footer-about p{font-size:.92rem;margin-top:14px;max-width:320px}
+    .social{display:flex;gap:12px;margin-top:22px}
+    .social a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(250,247,242,.08);color:var(--cream);transition:background .25s,transform .25s}
+    .social a:hover{background:var(--olive);transform:translateY(-3px)}
+    .social svg{width:18px;height:18px}
+    .site-footer h4{color:#fff;font-size:1.1rem;margin-bottom:16px;font-weight:600}
+    .footer-links li{margin-bottom:10px}
+    .footer-links a{font-size:.92rem;color:rgba(250,247,242,.72);transition:color .2s}
+    .footer-links a:hover{color:var(--olive-light)}
+    .footer-contact li{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:rgba(250,247,242,.72);margin-bottom:12px}
+    .footer-contact svg{width:17px;height:17px;color:var(--olive-light);flex-shrink:0;margin-top:4px}
+    .footer-bottom{border-top:1px solid rgba(250,247,242,.12);padding:20px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem;color:rgba(250,247,242,.55)}
+
+    /* ============ Botón flotante WhatsApp ============ */
+    .whatsapp-float{position:fixed;right:20px;bottom:20px;z-index:1100;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(37,211,102,.45);transition:transform .25s ease}
+    .whatsapp-float svg{width:30px;height:30px}
+    .whatsapp-float:hover{transform:scale(1.12)}
+    .whatsapp-float::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(37,211,102,.5);animation:pulse 2s ease-out infinite}
+    @keyframes pulse{0%{transform:scale(.9);opacity:1}70%{transform:scale(1.3);opacity:0}100%{transform:scale(1.3);opacity:0}}
+    .wa-tooltip{position:absolute;right:70px;top:50%;transform:translateY(-50%);background:var(--coffee-deepest);color:#fff;font-size:.8rem;font-weight:500;padding:8px 14px;border-radius:10px;white-space:nowrap;opacity:0;visibility:hidden;transition:.25s ease;pointer-events:none}
+    .whatsapp-float:hover .wa-tooltip{opacity:1;visibility:visible}
+
+    /* ============ Animaciones reveal (scroll) ============ */
+    /* Fallback base: oculto hasta que IntersectionObserver añade .in-view */
+    .js .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+    .js .reveal.in-view{opacity:1;transform:translateY(0)}
+    .js .menu-grid .reveal:nth-child(3n+2),.js .gallery-grid .reveal:nth-child(2),.js .gallery-grid .reveal:nth-child(4){transition-delay:.12s}
+    .js .menu-grid .reveal:nth-child(3n),.js .gallery-grid .reveal:nth-child(3){transition-delay:.24s}
+    /* Navegador moderno: scroll-driven animation con CSS animation-timeline: view() */
+    @supports (animation-timeline: view()){
+      .js .reveal{animation:reveal-up linear both;animation-timeline:view();animation-range:entry 0% cover 34%;transition:none}
+      .js .menu-grid .reveal:nth-child(3n+2),.js .gallery-grid .reveal:nth-child(2),.js .gallery-grid .reveal:nth-child(4){animation-range:entry 6% cover 40%}
+      .js .menu-grid .reveal:nth-child(3n),.js .gallery-grid .reveal:nth-child(3){animation-range:entry 12% cover 46%}
+    }
+    @keyframes reveal-up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+    /* ============ Accesibilidad: movimiento reducido ============ */
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+      .js .reveal{opacity:1!important;transform:none!important}
+    }
+
+    /* ============ Responsive ============ */
+    @media (max-width:900px){
+      .about-grid,.visit-grid{grid-template-columns:1fr}
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .footer-grid{grid-template-columns:1fr 1fr}
+      .map-wrap{min-height:320px}
+      .map-wrap iframe{min-height:320px}
+    }
+    @media (max-width:860px){
+      .nav-toggle{display:grid}
+      .nav-cta{margin-top:6px}
+      .nav-links{position:fixed;top:0;right:0;height:100dvh;width:min(320px,82vw);background:var(--coffee-deepest);flex-direction:column;justify-content:center;gap:28px;transform:translateX(100%);transition:transform .35s ease;z-index:1001;box-shadow:-20px 0 60px rgba(0,0,0,.35)}
+      body.nav-open .nav-links{transform:none}
+      .nav-links a{font-size:1.05rem}
+    }
+    @media (max-width:560px){
+      .gallery-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+      .gallery-item figcaption{padding:34px 12px 10px;font-size:.78rem}
+      .footer-grid{grid-template-columns:1fr}
+      .hero-badges{gap:14px}
+      .about-media{padding-bottom:52px}
+      .about-media .photo-main{width:100%}
+      .about-media .photo-small{width:48%;border-width:6px}
+      .footer-bottom{justify-content:center;text-align:center}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#inicio">Saltar al contenido</a>
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Navegación principal">
+      <a class="logo" href="#inicio" aria-label="Café Origen — ir al inicio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M16 9h2.5a2.5 2.5 0 0 1 0 5H16"/><path d="M7 2.5c0 1.4 1 1.4 1 3M11 2.5c0 1.4 1 1.4 1 3"/></svg>
+        Café <span>Origen</span>
+      </a>
+      <button class="nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="primary-nav">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#testimonios">Testimonios</a></li>
+        <li><a href="#visitanos">Visítanos</a></li>
+        <li><a class="btn btn-primary btn--sm" href="#visitanos">Reserva tu mesa</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <div class="hero-content container">
+        <p class="kicker">Café de especialidad · Tostado en origen</p>
+        <h1>El arte del café, servido <em>con alma</em></h1>
+        <p class="hero-sub">Granos seleccionados de pequeñas fincas, tostados cada semana en nuestro obrador y preparados por baristas que creen que una buena taza puede cambiar el día.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#visitanos">Reserva tu mesa</a>
+          <a class="btn btn-ghost" href="#menu">Descubre el menú</a>
+        </div>
+        <ul class="hero-badges">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Tueste semanal propio</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Comercio justo con 8 fincas</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Pastelería horneada cada mañana</li>
+        </ul>
+      </div>
+      <a class="scroll-hint" href="#nosotros" aria-label="Bajar a la sección Nosotros">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </a>
+    </section>
+
+    <!-- ============ SOBRE NOSOTROS ============ -->
+    <section class="section section--off" id="nosotros">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-media reveal">
+            <img class="photo-main" src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=800&q=80" alt="Barista de Café Origen preparando latte art tras la barra" loading="lazy">
+            <img class="photo-small" src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=800&q=80" alt="Interior de la cafetería con barra de madera y clientes" loading="lazy">
+          </div>
+          <div class="about-text reveal">
+            <p class="kicker">Nuestra historia</p>
+            <h2>De la finca a tu taza, sin atajos</h2>
+            <p>Café Origen nació en 2014 en una esquina de Malasaña con una idea sencilla: rendir homenaje a las manos que cultivan el café. Viajamos a los orígenes —Huila, Chiapas, Yirgacheffe, Antigua— y trabajamos en directo con ocho familias productoras que comparten nuestra obsesión por la calidad.</p>
+            <p>Cada semana tostamos en el obrador pequeños lotes que reposan justo lo necesario para exprimir sus notas de cacao, fruta o flores. Detrás de la barra, nuestro equipo calibra cada extracción con un objetivo claro: que la décima taza sepa tan bien como la primera.</p>
+            <p class="about-sign">— Marta y Diego, fundadores de Café Origen</p>
+          </div>
+        </div>
+        <div class="stats reveal">
+          <div class="stat"><b>12</b><span>años de oficio</span></div>
+          <div class="stat"><b>8</b><span>fincas asociadas</span></div>
+          <div class="stat"><b>18</b><span>orígenes en rotación</span></div>
+          <div class="stat"><b>+40.000</b><span>tazas servidas al año</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MENÚ DESTACADO ============ -->
+    <section class="section section--cream" id="menu">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Menú destacado</p>
+          <h2>Sabores que salen del obrador</h2>
+          <p>Una selección de nuestra carta de temporada: café de tueste propio y pastelería horneada cada mañana en el local.</p>
+        </div>
+        <div class="menu-grid">
+          <article class="menu-card reveal">
+            <div class="menu-thumb">
+              <span class="chip">Signature</span>
+              <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=800&q=80" alt="Taza de espresso con crema oscura sobre barra de madera" loading="lazy">
+            </div>
+            <div class="menu-body">
+              <h3>Espresso Origen <span class="price">2,80 €</span></h3>
+              <p>Blend 70 % arábica de Huila y 30 % Etiopía con tueste medio: crema densa, notas de cacao y avellana tostada.</p>
+            </div>
+          </article>
+          <article class="menu-card reveal">
+            <div class="menu-thumb">
+              <span class="chip">Vegano</span>
+              <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=800&q=80" alt="Latte con leche de avena en taza de cerámica sobre mesa de madera" loading="lazy">
+            </div>
+            <div class="menu-body">
+              <h3>Latte de Avena <span class="price">4,20 €</span></h3>
+              <p>Doble espresso con leche de avena cremosa, un toque de canela de Ceylán y latte art que cambia cada día.</p>
+            </div>
+          </article>
+          <article class="menu-card reveal">
+            <div class="menu-thumb">
+              <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=800&q=80" alt="Cappuccino con microespuma y dibujo de latte art" loading="lazy">
+            </div>
+            <div class="menu-body">
+              <h3>Cappuccino Clásico <span class="price">3,60 €</span></h3>
+              <p>El equilibrio perfecto en 180 ml: espresso, leche vaporizada a 62 °C y microespuma sedosa con brillo.</p>
+            </div>
+          </article>
+          <article class="menu-card reveal">
+            <div class="menu-thumb">
+              <span class="chip">Recién horneado</span>
+              <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&q=80" alt="Croissants de almendra recién horneados sobre rejilla" loading="lazy">
+            </div>
+            <div class="menu-body">
+              <h3>Croissant de Almendra <span class="price">3,20 €</span></h3>
+              <p>Hojaldre fermentado 24 horas, relleno de frangipane y coronado con almendra tostada y azúcar glas.</p>
+            </div>
+          </article>
+          <article class="menu-card reveal">
+            <div class="menu-thumb">
+              <span class="chip">Superventas</span>
+              <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&q=80" alt="Porción de tarta de chocolate con cobertura brillante" loading="lazy">
+            </div>
+            <div class="menu-body">
+              <h3>Tarta de Chocolate 70 % <span class="price">4,80 €</span></h3>
+              <p>Chocolate originario de Ecuador con sal en escamas: intensa, jugosa y nada empalagosa.</p>
+            </div>
+          </article>
+          <article class="menu-card reveal">
+            <div class="menu-thumb">
+              <span class="chip">De temporada</span>
+              <img src="https://images.unsplash.com/photo-1517959105821-eaf2591984ca?w=800&q=80" alt="Vaso alto de café frío con hielo y rodaja de naranja" loading="lazy">
+            </div>
+            <div class="menu-body">
+              <h3>Cold Brew &amp; Tónica <span class="price">4,50 €</span></h3>
+              <p>Extracción en frío durante 18 horas, servida con tónica premium, hielo grande y piel de naranja.</p>
+            </div>
+          </article>
+        </div>
+        <p class="menu-more reveal">¿Vienes con hambre? La carta completa de temporada te espera en el local — o <a href="#visitanos">reserva tu mesa</a> y te la llevamos a la ventana.</p>
+      </div>
+    </section>
+    <!-- ============ GALERÍA ============ -->
+    <section class="section section--off" id="galeria">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Galería</p>
+          <h2>Momentos con aroma a café</h2>
+          <p>Rincones, manos y texturas de nuestro día a día en Malasaña.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=800&q=80" alt="Interior de la cafetería con lámparas colgantes y mesas de madera" loading="lazy">
+            <figcaption>Nuestro rincón en Malasaña</figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=800&q=80" alt="Barista vertiendo agua caliente sobre el filtro de café" loading="lazy">
+            <figcaption>Extracción al momento</figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1524350876685-274059332603?w=800&q=80" alt="Manos compartiendo dos tazas de café sobre una mesa" loading="lazy">
+            <figcaption>Grano recién tostado</figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?w=800&q=80" alt="Taza de café rodeada de granos recién tostados" loading="lazy">
+            <figcaption>Cata de la semana</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIOS ============ -->
+    <section class="section section--cream" id="testimonios">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Testimonios</p>
+          <h2>Lo que se comenta en la barra</h2>
+          <p>Nuestra mejor carta siguen siendo los clientes que vuelven cada mañana.</p>
+        </div>
+        <div class="testi-grid">
+          <article class="testi-card reveal">
+            <p class="stars" aria-label="Valoración: 5 de 5 estrellas">★★★★★</p>
+            <p class="testi-text">“El flat white de Café Origen arruina cualquier otro café. Llevo tres años empezando aquí cada mañana y sigue siendo un ritual que no negociaría por nada.”</p>
+            <div class="testi-author">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80" alt="Retrato de Lucía Márquez" loading="lazy">
+              <div><b>Lucía Márquez</b><span>Diseñadora gráfica · Cliente desde 2021</span></div>
+            </div>
+          </article>
+          <article class="testi-card reveal">
+            <p class="stars" aria-label="Valoración: 5 de 5 estrellas">★★★★★</p>
+            <p class="testi-text">“Luz natural, wifi estable y un espresso impecable. Es el sitio donde mejor trabajo… y donde mejor huelen las mañanas.”</p>
+            <div class="testi-author">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Retrato de Andrés Ruiz" loading="lazy">
+              <div><b>Andrés Ruiz</b><span>Fotógrafo · Cliente habitual</span></div>
+            </div>
+          </article>
+          <article class="testi-card reveal">
+            <p class="stars" aria-label="Valoración: 5 de 5 estrellas">★★★★★</p>
+            <p class="testi-text">“Me reservan la mesa de la ventana sin pedirlo. El equipo sabe mi pedido casi antes que yo y siempre hay una sonrisa detrás de la barra.”</p>
+            <div class="testi-author">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80" alt="Retrato de Carmen Ferrer" loading="lazy">
+              <div><b>Carmen Ferrer</b><span>Escritora · Vecina del barrio</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HORARIOS Y UBICACIÓN ============ -->
+    <section class="section section--off" id="visitanos">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Visítanos</p>
+          <h2>Horarios y ubicación</h2>
+          <p>Estamos en el corazón de Malasaña: la puerta sonríe y el café espera.</p>
+        </div>
+        <div class="visit-grid">
+          <div class="visit-card reveal">
+            <h3>Café Origen</h3>
+            <ul class="contact-lines">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Calle del Espíritu Santo 14, 28004 Madrid (Malasaña)
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                +34 910 123 456
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                hola@cafeorigen.es
+              </li>
+            </ul>
+            <h3>Horario</h3>
+            <ul class="hours">
+              <li><b>Lunes – Viernes</b><span>7:30 – 20:00</span></li>
+              <li><b>Sábados</b><span>8:30 – 21:00</span></li>
+              <li><b>Domingos</b><span>9:00 – 14:30</span></li>
+            </ul>
+            <p class="visit-note">Festivos y fechas señaladas: consulta el cartel de la puerta o nuestro Instagram.</p>
+          </div>
+          <div class="map-wrap reveal">
+            <iframe src="https://www.google.com/maps?q=Calle%20del%20Esp%C3%ADritu%20Santo%2014%2C%2028004%20Madrid&output=embed" title="Mapa de ubicación de Café Origen en Malasaña, Madrid" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="logo" href="#inicio" aria-label="Café Origen — ir al inicio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M16 9h2.5a2.5 2.5 0 0 1 0 5H16"/><path d="M7 2.5c0 1.4 1 1.4 1 3M11 2.5c0 1.4 1 1.4 1 3"/></svg>
+            Café <span>Origen</span>
+          </a>
+          <p>Cafetería artesanal de especialidad en Malasaña. Tostamos en origen, horneamos cada mañana y creemos que el mejor café es el que se comparte.</p>
+          <ul class="social">
+            <li><a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram de Café Origen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg>
+            </a></li>
+            <li><a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook de Café Origen">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-7.8h2.62l.4-3.04H13.5V9.2c0-.88.24-1.48 1.5-1.48h1.6V5.04c-.28-.04-1.23-.12-2.34-.12-2.32 0-3.9 1.42-3.9 4.02v2.24H7.74v3.04h2.62V22h3.14z"/></svg>
+            </a></li>
+            <li><a href="https://x.com" target="_blank" rel="noopener" aria-label="X (Twitter) de Café Origen">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.53 3H20.5l-6.52 7.45L21.5 21h-5.95l-4.66-6.09L5.44 21H2.46l6.98-7.97L2 3h6.1l4.21 5.57L17.53 3zm-1.04 16.1h1.64L7.06 4.8H5.3l11.19 14.3z"/></svg>
+            </a></li>
+            <li><a href="https://youtube.com" target="_blank" rel="noopener" aria-label="Canal de YouTube de Café Origen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.8" y="6" width="18.4" height="12" rx="3.2"/><path d="M10.5 9.6v4.8l4.2-2.4z" fill="currentColor" stroke="none"/></svg>
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Explora</h4>
+          <ul class="footer-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#menu">Menú</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#testimonios">Testimonios</a></li>
+            <li><a href="#visitanos">Visítanos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <ul class="footer-contact">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Calle del Espíritu Santo 14, 28004 Madrid
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              +34 910 123 456
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              hola@cafeorigen.es
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              Lun–Vie 7:30–20:00 · Sáb 8:30–21:00 · Dom 9:00–14:30
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Café Origen. Todos los derechos reservados.</p>
+        <p>Hecho con café de especialidad en Madrid</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ BOTÓN FLOTANTE WHATSAPP ============ -->
+  <a class="whatsapp-float" href="https://wa.me/34600123456?text=Hola%20Caf%C3%A9%20Origen%2C%20quiero%20reservar%20una%20mesa" target="_blank" rel="noopener" aria-label="Reservar mesa por WhatsApp">
+    <span class="wa-tooltip">¿Reservamos tu mesa?</span>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a11.945 11.945 0 0 1-6.1-1.678l-.437-.259-4.522 1.185 1.209-4.412-.284-.29a11.962 11.962 0 0 1-1.816-6.354c0-6.609 5.382-11.99 11.992-11.99 3.203 0 6.216 1.247 8.481 3.513a11.92 11.92 0 0 1 3.51 8.485c-.003 6.609-5.385 11.99-11.995 11.99M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.359.101 11.943c0 2.096.549 4.141 1.589 5.944L0 24l6.335-1.652a11.882 11.882 0 0 0 5.683 1.448h.005c6.582 0 11.946-5.359 11.949-11.945a11.92 11.92 0 0 0-3.495-8.447"/></svg>
+  </a>
+
+  <script>
+    (function(){
+      'use strict';
+      /* Año dinámico en el footer */
+      var y = document.getElementById('year');
+      if (y) { y.textContent = new Date().getFullYear(); }
+
+      /* Menú móvil */
+      var toggle = document.querySelector('.nav-toggle');
+      var panel = document.getElementById('primary-nav');
+      if (toggle && panel) {
+        toggle.addEventListener('click', function(){
+          var open = document.body.classList.toggle('nav-open');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          toggle.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+        });
+        panel.querySelectorAll('a').forEach(function(a){
+          a.addEventListener('click', function(){
+            document.body.classList.remove('nav-open');
+            toggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      /* Cabecera sólida al hacer scroll */
+      var header = document.querySelector('.site-header');
+      if (header) {
+        var onScroll = function(){ header.classList.toggle('scrolled', window.scrollY > 40); };
+        onScroll();
+        window.addEventListener('scroll', onScroll, {passive: true});
+      }
+
+      /* Reveal al hacer scroll:
+         - Si el navegador soporta CSS animation-timeline: view() → scroll-driven animation pura (sin JS).
+         - Fallback: IntersectionObserver añade .in-view a cada .reveal. */
+      var supportsView = window.CSS && typeof CSS.supports === 'function' && CSS.supports('animation-timeline', 'view()');
+      var items = document.querySelectorAll('.reveal');
+      if (!supportsView) {
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function(entries){
+            entries.forEach(function(entry){
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                io.unobserve(entry.target);
+              }
+            });
+          }, {threshold: 0.15, rootMargin: '0px 0px -8% 0px'});
+          items.forEach(function(el){ io.observe(el); });
+        } else {
+          items.forEach(function(el){ el.classList.add('in-view'); });
+        }
+      }
+    })();
+  </script>
+
+  <!--
+    ════════════════════════════════════════════════════════════════════
+    DEPLOY EN VERCEL — https://vercel.com/drop
+    ════════════════════════════════════════════════════════════════════
+    Pasos para publicar esta landing page:
+
+    1. Necesitas la carpeta "cafe-origen" que contiene este index.html
+       (si la tienes dentro de "portafolio/", puedes subir solo "cafe-origen").
+    2. Abre https://vercel.com/drop en tu navegador.
+       Si no tienes cuenta, puedes crearla gratis con GitHub, GitLab,
+       Bitbucket o un email (el plan Hobby es gratuito).
+    3. Arrastra y suelta la carpeta "cafe-origen" sobre la zona de drop.
+       Consejo: suelta la carpeta en sí, no el .zip — Vercel descomprime
+       carpetas y publica el index.html automáticamente.
+    4. Vercel publicará el sitio estático en segundos y te dará una URL
+       del tipo: https://cafe-origen-xxxx.vercel.app
+    5. Dominio propio (opcional): en el dashboard → tu proyecto →
+       Settings → Domains, añade y configura tu dominio.
+    6. Para actualizar el sitio: vuelve a arrastrar la carpeta al mismo
+       proyecto (crea un nuevo deployment) o instala Vercel CLI y ejecuta
+       "vercel --prod" desde dentro de la carpeta.
+
+    Nota: esta página es 100 % estática (HTML + CSS + JS embebidos,
+    sin build), así que el drag-and-drop funciona tal cual, sin
+    configuración de framework.
+  -->
+</body>
+</html>
