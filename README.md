@@ -42,13 +42,14 @@
 
 ```
 cafe-origen/
-├── index.html          # Landing page completa (HTML + CSS + JS)
-├── preview-main.jpg    # Vista previa - Hero
-├── preview-menu.jpg    # Vista previa - Menú
-├── preview-gallery.jpg # Vista previa - Galería
+├── index.html              # Landing page completa (HTML + CSS + JS)
+├── preview-main.jpg        # Vista previa - Hero
+├── preview-menu.jpg        # Vista previa - Menú
+├── preview-gallery.jpg     # Vista previa - Galería
 ├── preview-testimonios.jpg # Vista previa - Testimonios
-├── preview-visit.jpg   # Vista previa - Horarios y mapa
-├── preview-full.jpg    # Página completa
+├── preview-visit.jpg       # Vista previa - Horarios y mapa
+├── preview-full.jpg        # Página completa
+├── LICENSE                 # MIT License
 └── README.md
 ```
 
